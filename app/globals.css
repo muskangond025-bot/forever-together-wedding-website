@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* --------------------------------------------------------------------------
+ * Forever Together — Royal Mughal Palace Theme (Tailwind CSS v4)
+ * Warm sunlit parchment, deep royal crimson velvet, antique gold & espresso.
+ * -------------------------------------------------------------------------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Reference Pin Palette */
+  --color-parchment: #f3e7d3;
+  --color-parchment-shade: #e5d2b5;
+  --color-ivory: #f6e9d2;
+  --color-cream: #ead8bc;
+  --color-crimson: #7e1118;
+  --color-crimson-deep: #58090f;
+  --color-crimson-velvet: #7a0d18;
+  --color-crimson-bright: #941620;
+  --color-gold: #c9a052;
+  --color-gold-light: #dfb96e;
+  --color-gold-deep: #9a7434;
+  --color-gold-soft: #dfd0b4;
+  --color-lantern: #ffd27d;
+  --color-leaf: #2d3b22;
+  --color-ink: #3b241a;
+  --color-muted: #6b4e40;
+
+  /* Semantic aliases keeping lower sections cohesive with the royal hero */
+  --color-blush: #ebd6d3;
+  --color-blush-deep: #d9b5b3;
+  --color-rose: #941620;
+  --color-rose-deep: #7e1118;
+  --color-sage: #2d3b22;
+  --color-sage-soft: #e7e5da;
+
+  /* Typography — linked to next/font CSS variables in app/layout.tsx */
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-arabic: var(--font-amiri), Georgia, serif;
+  --font-script: var(--font-pinyon), var(--font-great-vibes), cursive;
+  --font-script-alt: var(--font-great-vibes), cursive;
+  --font-ride: var(--font-parisienne), cursive;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  /* Elevation */
+  --shadow-soft: 0 22px 60px -24px rgba(59, 36, 26, 0.24);
+  --shadow-card: 0 14px 36px -18px rgba(126, 17, 24, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Warm parchment grain overlay */
+.paper-texture {
+  background-image: radial-gradient(
+      rgba(154, 116, 52, 0.08) 0.8px,
+      transparent 0.8px
+    ),
+    radial-gradient(rgba(126, 17, 24, 0.04) 0.8px, transparent 0.8px);
+  background-size: 30px 30px;
+  background-position:
+    0 0,
+    15px 15px;
+}
+
+/* Hairline antique gold inner frame */
+.invitation-frame {
+  position: relative;
+}
+
+.invitation-frame::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(201, 160, 82, 0.42);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Slow drifting diagonal sunlit window beams across the parchment card */
+@keyframes sunbeamDrift {
+  0%,
+  100% {
+    transform: translate3d(-3%, -2%, 0) rotate(-24deg);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(-24deg);
+    opacity: 0.62;
+  }
+}
+
+.animate-sunbeams {
+  animation: sunbeamDrift 12s ease-in-out infinite;
+}
+
+/* Subtle lantern sway + warm candle glow pulse */
+@keyframes lanternSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  70% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+}
+
+.animate-lantern-slow {
+  transform-origin: top center;
+  animation: lanternSway 5.5s ease-in-out infinite;
+}
+
+.animate-lantern-alt {
+  transform-origin: top center;
+  animation: lanternSway 6.6s ease-in-out infinite reverse;
+}
+
+.animate-candle-glow {
+  transform-origin: center;
+  animation: candleFlicker 3.2s ease-in-out infinite;
+}
+
+/* 3D door perspective helper */
+.palace-perspective {
+  perspective: 1600px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sunbeams,
+  .animate-lantern-slow,
+  .animate-lantern-alt,
+  .animate-candle-glow {
+    animation: none;
+  }
 }
